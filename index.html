@@ -313,6 +313,12 @@
       transform: scale(0.99);
     }
 
+    .form-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
     .btn-secondary {
       width: 100%;
       background: #E2E8F0;
@@ -324,6 +330,10 @@
       font-weight: 600;
       cursor: pointer;
       margin-top: 10px;
+    }
+
+    .form-actions .btn-secondary {
+      margin-top: 0;
     }
 
     .btn-small {
@@ -373,6 +383,30 @@
     .toast.error { background: var(--danger); }
 
     .hidden { display: none !important; }
+
+    @media print {
+      .nav-toggle,
+      footer,
+      .toast,
+      .form-actions {
+        display: none !important;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      main {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
 
     /* Lock screen */
     .lock-card {
@@ -716,7 +750,10 @@
           </div>
         </div>
 
-        <button type="submit" class="btn-primary">Submit Information Form</button>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Submit Information Form</button>
+          <button type="button" class="btn-secondary" id="printFormBtn">Print / Save as PDF</button>
+        </div>
       </form>
     </section>
 
@@ -908,6 +945,7 @@
     tabForm.addEventListener("click", showFormView);
     tabAdmin.addEventListener("click", showAdminView);
     document.getElementById("backToFormBtn").addEventListener("click", showFormView);
+    document.getElementById("printFormBtn").addEventListener("click", () => window.print());
 
     // Toggle password visibility
     document.getElementById("togglePw").addEventListener("click", () => {
